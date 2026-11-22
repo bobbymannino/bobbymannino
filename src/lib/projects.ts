@@ -1,11 +1,11 @@
-import BSLFlashcards from "#lib/images/bsl-flashcards.png?enhanced&w=400";
-import CPCBureau from "#lib/images/cpc-bureau.png?enhanced&w=400";
-import CPCTravel from "#lib/images/cpc-travel.png?enhanced&w=400";
-import FriaryMillTraining from "#lib/images/friary-mill-training.png?enhanced&w=400";
-import GPUIRSS from "#lib/images/gpui-rss.png?enhanced&w=400";
-import Qbit from "#lib/images/qbit.png?enhanced&w=400";
-import Sapere from "#lib/images/sapere.png?enhanced&w=400";
-import Vikui from "#lib/images/vikui.png?enhanced&w=400";
+import BSLFlashcards from "#lib/images/bsl-flashcards.png?enhanced&w=640";
+import CPCBureau from "#lib/images/cpc-bureau.png?enhanced&w=640";
+import CPCTravel from "#lib/images/cpc-travel.png?enhanced&w=640";
+import FriaryMillTraining from "#lib/images/friary-mill-training.png?enhanced&w=640";
+import GPUIRSS from "#lib/images/gpui-rss.png?enhanced&w=640";
+import Qbit from "#lib/images/qbit.png?enhanced&w=640";
+import Sapere from "#lib/images/sapere.png?enhanced&w=640";
+import Vikui from "#lib/images/vikui.png?enhanced&w=640";
 
 export type Project = {
   title: string;
