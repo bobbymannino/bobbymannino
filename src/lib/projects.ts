@@ -5,6 +5,7 @@ import FriaryMillTraining from "#lib/images/friary-mill-training.png?enhanced&w=
 import GPUIRSS from "#lib/images/gpui-rss.png?enhanced&w=400";
 import Qbit from "#lib/images/qbit.png?enhanced&w=400";
 import Sapere from "#lib/images/sapere.png?enhanced&w=400";
+import Vikui from "#lib/images/vikui.png?enhanced&w=400";
 
 export type Project = {
   title: string;
@@ -16,6 +17,14 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    title: "Vikui",
+    thumbnail: Vikui,
+    status: "Released",
+    href: "https://github.com/bobbymannino/vikui",
+    languages: ["rust", "gpui"],
+    year: 2026,
+  },
   {
     title: "qBit",
     thumbnail: Qbit,
