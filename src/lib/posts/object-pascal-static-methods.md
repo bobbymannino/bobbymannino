@@ -20,7 +20,7 @@ is a static method.
 
 ## Declaring Static Methods
 
-```pascal
+```pascal title=clsPerson_u.pas
 unit clsPerson_u;
 
 interface

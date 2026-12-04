@@ -14,7 +14,7 @@ environment. It is an object-oriented language that is based on the Pascal
 programming language. Object Pascal is used to create applications for Windows,
 Mac, and Linux. An example of a class would look something like this:
 
-```pascal
+```pascal title=clsPerson_u.pas
 unit clsPerson_u;
 
 interface
@@ -151,7 +151,7 @@ To use inheritance you can change the object in parenthesis in the type and use
 keywords such as `override`, `virtual` and `inherited`. An example of a class
 that inherits from `TPerson` would look something like:
 
-```pascal
+```pascal title=clsEmployee_u.pas
 unit clsEmployee_u;
 
 interface
@@ -211,7 +211,7 @@ end.
 
 An example of using these 2 classes would look something like this:
 
-```pascal
+```pascal title=DemoClasses.dpr
 program DemoClasses;
 
 {$APPTYPE CONSOLE}

@@ -34,8 +34,7 @@ spun up a kubernetes cluster, then in my manifest for the ingress I have used
 this as the Nginx config. I have omitted the kubernetes information so we can
 focus on the Nginx configuration.
 
-```conf
-# nginx.conf
+```conf title=nginx.conf
 
 events {
   # This sets the maximum number of connections that can be handled by a single worker process

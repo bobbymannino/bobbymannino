@@ -34,7 +34,7 @@ The publisher must have enough write-ahead log (WAL) capacity for logical
 replication. Set the following values in `postgresql.conf` on the publisher and
 restart Postgres:
 
-```conf
+```conf title=postgresql.conf
 wal_level = logical
 max_replication_slots = 4
 max_wal_senders = 4
@@ -47,7 +47,7 @@ connections and any physical replicas.
 The publisher must also accept connections from the subscriber in `pg_hba.conf`.
 For example, where `10.0.0.24` is the subscriber's address:
 
-```conf
+```conf title=pg_hba.conf
 host    replication    replicator    10.0.0.24/32    scram-sha-256
 host    inventory      replicator    10.0.0.24/32    scram-sha-256
 ```

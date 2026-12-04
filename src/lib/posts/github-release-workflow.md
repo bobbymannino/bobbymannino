@@ -25,8 +25,7 @@ steps each with a specific action to perform. They are designed in a `yaml` file
 within `.github/workflows/<workflow>.yaml`. GitHub then picks up the workflow
 automatically and runs in when it's due.
 
-```yaml
-# .github/workflows/release.yaml
+```yaml title=.github/workflows/release.yaml
 name: Release
 
 on:
@@ -70,8 +69,7 @@ The `release-notes.sh` is a separate bash script that I have decided to write in
 its own file, it is normal for the script to remain within the workflow file but
 for simplicity and testing I split it into its own file.
 
-```sh
-# .github/scripts/release-notes.sh
+```sh title=.github/scripts/release-notes.sh
 #!/usr/bin/env bash
 # Print markdown release notes for a tag to stdout.
 #

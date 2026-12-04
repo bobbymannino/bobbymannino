@@ -74,8 +74,7 @@ The Deployment manages the API Pods. If one crashes, Kubernetes creates a
 replacement. It also lets me scale the API or roll out a new image without
 manually replacing each container.
 
-```yaml
-# kubernetes.yaml
+```yaml title=kubernetes.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -129,7 +128,7 @@ stable address for the group and selects the Pods with `app: api`.
 
 Append this resource to `kubernetes.yaml`, separated by `---`:
 
-```yaml
+```yaml title=kubernetes.yaml
 ---
 apiVersion: v1
 kind: Service
@@ -155,7 +154,7 @@ The Ingress defines how HTTP requests enter the cluster. This example expects an
 NGINX Ingress controller and sends requests for `api.example.com` to the
 Service.
 
-```yaml
+```yaml title=kubernetes.yaml
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

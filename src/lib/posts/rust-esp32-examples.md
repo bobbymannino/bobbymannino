@@ -18,7 +18,7 @@ threads, `TcpListener` and `Mutex` all work as you would expect.
 
 The important part of the template is `.cargo/config.toml`:
 
-```toml
+```toml title=.cargo/config.toml
 [build]
 target = "xtensa-esp32-espidf"
 

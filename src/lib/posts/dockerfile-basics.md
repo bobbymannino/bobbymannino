@@ -139,8 +139,7 @@ CMD ["python", "app.py"]
 
 ## Example Dockerfile: Bun API
 
-```dockerfile
-# Dockerfile
+```dockerfile title=Dockerfile
 FROM oven/bun:1
 
 WORKDIR /usr/src/app
