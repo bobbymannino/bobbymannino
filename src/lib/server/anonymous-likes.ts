@@ -25,6 +25,16 @@ function sign(id: string): string {
   return createHmac("sha256", requireLikeSecret()).update(id).digest("hex");
 }
 
+/**
+ * Turns a client IP into an opaque id, so rate limiting never stores raw addresses
+ *
+ * @param address The client's IP address
+ * @returns A keyed hash of the address
+ */
+export function hashAddress(address: string): string {
+  return sign(`address:${address}`);
+}
+
 function readSignedId(value: string | undefined): string | null {
   if (!value) return null;
 

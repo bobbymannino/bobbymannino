@@ -1,6 +1,4 @@
-import { DRAGONFLY_URL } from "$app/env/private";
-
-const dragonfly = new Bun.RedisClient(DRAGONFLY_URL);
+import { dragonfly } from "#lib/server/dragonfly.js";
 
 function postLikesKey(slug: string): string {
   return `blog:post:${slug}:likes`;
