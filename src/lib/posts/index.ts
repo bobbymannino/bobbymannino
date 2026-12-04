@@ -54,6 +54,16 @@ function startOfTomorrowUtc() {
 }
 
 /**
+ * When a post last changed: its update date if it has one after publishing, else its publish date
+ *
+ * @param meta The post's metadata
+ * @returns The date the post last changed
+ */
+export function lastModified(meta: PostMeta["meta"]): Date {
+  return meta.updatedOn && meta.updatedOn > meta.publishedOn ? meta.updatedOn : meta.publishedOn;
+}
+
+/**
  * Returns an array of post metadata (no content), newest first
  *
  * @returns An array of post metadata
@@ -183,6 +193,8 @@ const postMetaSchema = v.object({
   meta: v.object({
     title: stringSchema,
     publishedOn: v.optional(v.date()),
+    /** When the post last changed meaningfully, if after it was published */
+    updatedOn: v.optional(v.date()),
     tagline: stringSchema,
     slug: stringSchema,
     series: v.optional(stringSchema),

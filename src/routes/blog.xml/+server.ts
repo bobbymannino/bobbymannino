@@ -1,13 +1,13 @@
 import { EMAIL, URL as URLS } from "$app/env/public";
 import { marked } from "marked";
-import { listPosts } from "#lib/posts/index.js";
+import { lastModified, listPosts } from "#lib/posts/index.js";
 import type { Post } from "#lib/posts/index.js";
 
 const title = escapeXml("Bobby Mannino's Blog");
 const description = escapeXml("Some things I have learnt and would like to remember");
 const URL = URLS.split(",")[0];
 
-/** The feed only changes when a post does, so it was last built when the newest post went out */
+/** The feed only changes when a post does, so it was last built when a post was last published or updated */
 const preXml = (lastBuildDate: Date | undefined) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
@@ -64,7 +64,9 @@ function postToXml(post: Post) {
 export const GET = () => {
   const posts = listPosts();
 
-  return new Response(insertXml(posts.map(postToXml).join(""), posts[0]?.meta.publishedOn), {
+  const lastBuildDate = posts.map((p) => lastModified(p.meta)).sort((a, b) => b.getTime() - a.getTime())[0];
+
+  return new Response(insertXml(posts.map(postToXml).join(""), lastBuildDate), {
     headers: {
       "Content-Type": "application/rss+xml",
       "Cache-Control": "public, max-age=600",

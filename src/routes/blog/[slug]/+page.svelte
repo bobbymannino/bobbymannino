@@ -7,6 +7,7 @@
   import Meta from "#components/meta.svelte";
   import { blogPosting } from "#lib/json-ld.js";
   import { m } from "#lib/paraglide/messages.js";
+  import { lastModified } from "#lib/posts/index.js";
   import type { PageProps } from "./$types";
   import Comments from "./comments.svelte";
   import Info from "./info.svelte";
@@ -56,6 +57,7 @@
 <svelte:head>
   <meta property="article:author" content="Bobby Mannino" />
   <meta property="article:published_time" content={data.post.meta.publishedOn.toISOString()} />
+  <meta property="article:modified_time" content={lastModified(data.post.meta).toISOString()} />
   {#each data.post.meta.tags as tag (tag)}
     <meta property="article:tag" content={tag} />
   {/each}

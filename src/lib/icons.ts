@@ -8,6 +8,7 @@ export { default as ChevronDownIcon } from "central-icons/IconChevronBottom";
 export { default as ChevronLeftIcon } from "central-icons/IconChevronLeft";
 export { default as ChevronRightIcon } from "central-icons/IconChevronRight";
 export { default as ChevronUpIcon } from "central-icons/IconChevronTop";
+export { default as PencilIcon } from "central-icons/IconPencil";
 export { default as ClockIcon } from "central-icons/IconClock";
 export { default as XIcon } from "central-icons/IconCrossMedium";
 export { default as EnvelopeIcon } from "central-icons/IconEmail1";

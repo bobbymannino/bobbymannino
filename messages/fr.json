@@ -74,6 +74,8 @@
   "open_image_in_new_tab": "Ouvrir l'image dans un nouvel onglet",
   "part_of_series": "Fait partie de la série {series}",
   "published_on": "Publié le",
+  "updated_on": "Mis à jour le",
+  "updated_date": "Mis à jour le {date}",
   "reading_duration": "Durée de lecture",
   "minutes_short": "{minutes} min",
   "share_this_post": "Partager cet article",

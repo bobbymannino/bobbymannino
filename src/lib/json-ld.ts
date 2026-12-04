@@ -1,5 +1,5 @@
 import { GITHUB_URL, LINKEDIN_URL, URL as URLS } from "$app/env/public";
-import type { PostMeta } from "#lib/posts/index.js";
+import { lastModified, type PostMeta } from "#lib/posts/index.js";
 
 const URL = URLS.split(",")[0];
 
@@ -29,7 +29,8 @@ export function blogPosting({ meta }: PostMeta) {
     url,
     mainEntityOfPage: url,
     image: `${url}/og`,
-    datePublished: meta.publishedOn?.toISOString(),
+    datePublished: meta.publishedOn.toISOString(),
+    dateModified: lastModified(meta).toISOString(),
     inLanguage: "en",
     keywords: meta.tags,
     author: person(),

@@ -1,6 +1,6 @@
 import { URL as URLS } from "$app/env/public";
 import { baseLocale, localizeHref, locales } from "#lib/paraglide/runtime.js";
-import { listPosts } from "#lib/posts/index.js";
+import { lastModified, listPosts } from "#lib/posts/index.js";
 import { series } from "#lib/posts/series.js";
 
 export const GET = () => {
@@ -18,7 +18,7 @@ export const GET = () => {
     ...posts.map((p) => ({
       path: `/blog/${p.meta.slug}`,
       priority: "0.8",
-      lastmod: p.meta.publishedOn,
+      lastmod: lastModified(p.meta),
       englishOnly: true,
     })),
     // Tag routes swap "/" for "-" (e.g. "ci/cd" lives at /blog/tags/ci-cd)

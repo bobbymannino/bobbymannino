@@ -4,9 +4,10 @@
   import { page } from "$app/state";
   import PostLikeButton from "#components/post-like-button.svelte";
   import { formatDateRelative } from "#lib/date-utils.ts";
-  import { CalendarIcon, CheckIcon, ClockIcon, DuplicateIcon, ShareIcon } from "#lib/icons.js";
+  import { CalendarIcon, CheckIcon, ClockIcon, DuplicateIcon, PencilIcon, ShareIcon } from "#lib/icons.js";
   import { m } from "#lib/paraglide/messages.js";
   import { getLocale, localizeHref } from "#lib/paraglide/runtime.js";
+  import { lastModified } from "#lib/posts/index.js";
   import { getSeries } from "#lib/posts/series.js";
 
   type Post = App.PageData["posts"][number];
@@ -18,6 +19,11 @@
   let { post }: Props = $props();
 
   const URL = URLS.split(",")[0];
+
+  const updatedOn = $derived.by(() => {
+    const modified = lastModified(post.meta);
+    return modified > post.meta.publishedOn ? modified : null;
+  });
 
   const series = $derived(post.meta.series ? getSeries(post.meta.series) : null);
 
@@ -88,9 +94,21 @@
           datetime={post.meta.publishedOn.toISOString().slice(0, 10)}
         >
           <CalendarIcon class="size-5" />
-          {post.meta.publishedOn?.toLocaleDateString(getLocale(), { dateStyle: "medium" })}
+          {post.meta.publishedOn.toLocaleDateString(getLocale(), { dateStyle: "medium" })}
           •
         </time>
+        {#if updatedOn}
+          <time
+            title="{updatedOn.toUTCString()} ({formatDateRelative(updatedOn)})"
+            aria-label={m.updated_on()}
+            class="inline-flex items-center gap-1"
+            datetime={updatedOn.toISOString().slice(0, 10)}
+          >
+            <PencilIcon class="size-5" />
+            {m.updated_date({ date: updatedOn.toLocaleDateString(getLocale(), { dateStyle: "medium" }) })}
+            •
+          </time>
+        {/if}
         <span aria-label={m.reading_duration()} class="inline-flex items-center gap-1">
           <ClockIcon class="size-5" />
           {m.minutes_short({ minutes: post.meta.readingTime })} •

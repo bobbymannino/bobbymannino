@@ -74,6 +74,8 @@
   "open_image_in_new_tab": "Bild in neuem Tab öffnen",
   "part_of_series": "Teil der Serie {series}",
   "published_on": "Veröffentlicht am",
+  "updated_on": "Aktualisiert am",
+  "updated_date": "Aktualisiert am {date}",
   "reading_duration": "Lesedauer",
   "minutes_short": "{minutes} Min.",
   "share_this_post": "Diesen Beitrag teilen",
