@@ -35,50 +35,23 @@
     }
   }
 
-  function handleWindowKeyDown(event: KeyboardEvent & { currentTarget: Window }) {
+  function handleWindowKeyDown(event: KeyboardEvent) {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
     if (!document.querySelector<HTMLDialogElement>("#search-modal")?.open) return;
 
-    const results = document.querySelectorAll("#search-modal-results li");
+    const input = document.querySelector<HTMLInputElement>("#query");
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("#search-modal-results li a")];
+    if (!input || !links.length) return;
 
-    if (!results.length) return;
+    // Arrows cycle through the input and the results: up from the input reaches the last result, and
+    // moving past either end of the results returns to the input
+    const stops: HTMLElement[] = [input, ...links];
+    const index = stops.findIndex((stop) => stop === document.activeElement);
+    if (index < 0) return;
 
-    if (document.querySelector("#query") == document.activeElement) {
-      if (event.key == "ArrowUp") {
-        event.preventDefault();
-
-        results[results.length - 1].querySelector("a").focus();
-      } else if (event.key == "ArrowDown") {
-        event.preventDefault();
-
-        results[0].querySelector("a").focus();
-      }
-    } else {
-      const current = [...results].find((result) => result.querySelector("a")?.matches(":focus"));
-
-      if (current) {
-        if (event.key == "ArrowUp") {
-          event.preventDefault();
-
-          const prev = current.previousElementSibling;
-
-          if (prev) {
-            prev.querySelector("a").focus();
-          } else {
-            document.querySelector("#query").focus();
-          }
-        } else if (event.key == "ArrowDown") {
-          event.preventDefault();
-
-          const next = current.nextElementSibling;
-
-          if (next) {
-            next.querySelector("a").focus();
-          } else {
-            document.querySelector("#query").focus();
-          }
-        }
-      }
-    }
+    event.preventDefault();
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    stops[(index + step + stops.length) % stops.length].focus();
   }
 
   $effect(() => {

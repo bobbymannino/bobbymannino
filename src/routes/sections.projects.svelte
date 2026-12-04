@@ -11,7 +11,7 @@
       use:inview={{ unobserveOnEnter: true }}
       on:inview_enter={(e) => {
         const clean = hacker(e.detail.node);
-        return () => clean();
+        return () => clean?.();
       }}
     >
       {m.projects_heading()}
