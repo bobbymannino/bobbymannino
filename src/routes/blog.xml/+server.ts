@@ -7,7 +7,8 @@ const title = escapeXml("Bobby Mannino's Blog");
 const description = escapeXml("Some things I have learnt and would like to remember");
 const URL = URLS.split(",")[0];
 
-const preXml = `<?xml version="1.0" encoding="UTF-8"?>
+/** The feed only changes when a post does, so it was last built when the newest post went out */
+const preXml = (lastBuildDate: Date | undefined) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>${title}</title>
@@ -15,12 +16,12 @@ const preXml = `<?xml version="1.0" encoding="UTF-8"?>
     <language>en-gb</language>
     <link>${URL}/blog</link>
     <atom:link href="${URL}/blog.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`;
+    ${lastBuildDate ? `<lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>` : ""}`;
 
 const postXml = `  </channel>
 </rss>`;
 
-const insertXml = (xml: string) => preXml + xml + postXml;
+const insertXml = (xml: string, lastBuildDate: Date | undefined) => preXml(lastBuildDate) + xml + postXml;
 
 function escapeXml(raw: string) {
   return raw
@@ -61,7 +62,9 @@ function postToXml(post: Post) {
 }
 
 export const GET = () => {
-  return new Response(insertXml(listPosts().map(postToXml).join("")), {
+  const posts = listPosts();
+
+  return new Response(insertXml(posts.map(postToXml).join(""), posts[0]?.meta.publishedOn), {
     headers: {
       "Content-Type": "application/rss+xml",
       "Cache-Control": "public, max-age=600",
