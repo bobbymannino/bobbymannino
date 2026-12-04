@@ -99,7 +99,10 @@
             />
           </a>
         {/if}
-        <Markdown html={data.html} />
+        <!-- Posts are only written in English, whatever the interface language -->
+        <div lang="en">
+          <Markdown html={data.html} />
+        </div>
         <NextPrev nextPost={data.nextPost} prevPost={data.prevPost} />
       </article>
     </div>
