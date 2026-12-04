@@ -15,8 +15,9 @@ function escapeHtml(raw: string) {
 /** A heading token, carrying the unique id assigned in `renderMarkdown` */
 type HeadingToken = Tokens.Heading & { id?: string };
 
-const CHECK_ICON = renderIcon(CheckIcon);
-const DUPLICATE_ICON = renderIcon(DuplicateIcon);
+// "raw" draws the shapes directly: the default mask has a fixed id, which would repeat in every code block
+const CHECK_ICON = renderIcon(CheckIcon, { class: "size-4", mode: "raw" });
+const DUPLICATE_ICON = renderIcon(DuplicateIcon, { class: "size-4", mode: "raw" });
 
 /**
  * Reads a code fence's info string, e.g. `ts title=src/foo.ts {2,4-6}`
