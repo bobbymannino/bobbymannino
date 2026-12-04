@@ -22,13 +22,18 @@
   }
 
   type Props = {
+    /** Stays put above the body */
+    header?: Snippet;
+    /** The scrolling body */
     children: Snippet;
+    /** Stays put below the body */
+    footer?: Snippet;
     onopen?: () => void;
     onclose?: () => void;
     id?: string;
   };
 
-  let { id, children, onopen, onclose }: Props = $props();
+  let { id, header, children, footer, onopen, onclose }: Props = $props();
 </script>
 
 <svelte:window onkeydown={handleKeyDown} />
@@ -37,10 +42,23 @@
   {id}
   {onclose}
   bind:this={dialog}
-  class="w-full max-w-full overscroll-contain bg-transparent pt-6 backdrop:bg-black/50"
+  class="w-full max-w-full overflow-hidden bg-transparent pt-6 backdrop:bg-black/50"
 >
-  <div class="mx-auto w-full max-w-prose bg-zinc-50 p-6 dark:bg-zinc-800">
-    {@render children()}
+  <!-- Only the body scrolls; the header and footer stay in view -->
+  <div class="mx-auto flex max-h-[calc(100dvh-4rem)] w-full max-w-prose flex-col bg-zinc-50 dark:bg-zinc-800">
+    {#if header}
+      <div class="shrink-0 px-6 pt-6 pb-3">
+        {@render header()}
+      </div>
+    {/if}
+    <div class={["min-h-0 flex-1 overflow-y-auto overscroll-contain px-6", !header && "pt-6", !footer && "pb-6"]}>
+      {@render children()}
+    </div>
+    {#if footer}
+      <div class="shrink-0 px-6 pt-3 pb-6">
+        {@render footer()}
+      </div>
+    {/if}
   </div>
 </dialog>
 
