@@ -2,8 +2,10 @@
   import { URL as URLS } from "$app/env/public";
   import { page } from "$app/state";
   import type { Picture } from "@sveltejs/enhanced-img";
+  import JsonLd from "#components/json-ld.svelte";
   import Markdown from "#components/markdown.svelte";
   import Meta from "#components/meta.svelte";
+  import { blogPosting } from "#lib/json-ld.js";
   import { m } from "#lib/paraglide/messages.js";
   import type { PageProps } from "./$types";
   import Comments from "./comments.svelte";
@@ -67,6 +69,8 @@
   imgDark="{url}/og?dark"
   tags={data.post.meta.tags}
 />
+
+<JsonLd data={blogPosting(data.post)} />
 
 <Timeline />
 <div class="container grid-cols-[17rem_minmax(0,1fr)] gap-6 lg:grid">

@@ -1,5 +1,7 @@
 <script lang="ts">
+  import JsonLd from "#components/json-ld.svelte";
   import Meta from "#components/meta.svelte";
+  import { person } from "#lib/json-ld.js";
   import { m } from "#lib/paraglide/messages.js";
   import AboutSection from "./sections.about.svelte";
   import BlogSection from "./sections.blog.svelte";
@@ -9,6 +11,7 @@
 </script>
 
 <Meta title="Bobby Mannino" description={m.home_description()} />
+<JsonLd data={person()} />
 
 <AboutSection />
 <ProjectsSection />
