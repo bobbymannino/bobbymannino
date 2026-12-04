@@ -6,6 +6,8 @@
   import { XIcon } from "#lib/icons.js";
   import { m } from "#lib/paraglide/messages.js";
   import { getLocale, localizeHref } from "#lib/paraglide/runtime.js";
+  import type { PostMeta } from "#lib/posts/index.js";
+  import { searchContent, type ContentMatch, type SearchEntry } from "#lib/search.js";
 
   let query = $state("");
   let modal: { close: () => void; open: (query?: string | null) => void };
@@ -15,7 +17,36 @@
     threshold: 0.4,
   });
 
-  const filteredPosts = $derived(fuse.search(query).map((p) => p.item));
+  /** Every post's text, fetched the first time something is typed */
+  let entries = $state.raw<SearchEntry[]>([]);
+  let entriesRequested = false;
+
+  $effect(() => {
+    if (!query.trim() || entriesRequested) return;
+    entriesRequested = true;
+
+    fetch("/search.json")
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`${response.status}`))))
+      .then((json: SearchEntry[]) => (entries = json))
+      .catch(() => (entriesRequested = false)); // Titles and tags still work; retry on the next keystroke
+  });
+
+  const postsBySlug = $derived(
+    new Map<string, PostMeta>(page.data.posts.map((post: PostMeta) => [post.meta.slug, post])),
+  );
+
+  // Title, tag and tagline matches first, then posts that only mention the query in their text
+  const filteredPosts = $derived.by(() => {
+    const byMeta = fuse.search(query).map((p) => ({ ...p.item, match: null as ContentMatch | null }));
+    const seen = new Set(byMeta.map((post) => post.meta.slug));
+
+    const byContent = searchContent(entries, query).flatMap((match) => {
+      const post = postsBySlug.get(match.slug);
+      return post && !seen.has(match.slug) ? [{ ...post, match }] : [];
+    });
+
+    return [...byMeta, ...byContent];
+  });
 
   export function open(q?: string | null) {
     if (q) query = q;
@@ -95,7 +126,7 @@
 
   <!-- py-1 leaves room for the focus rings at the scroll edges -->
   <ul class="grid gap-3 py-1" id="search-modal-results">
-    {#each filteredPosts as post}
+    {#each filteredPosts as post (post.meta.slug)}
       <li>
         <a
           tabindex="0"
@@ -110,6 +141,13 @@
           <p class="group-hover:underline">
             {post.meta.publishedOn.toLocaleDateString(getLocale())} • {m.min_read({ minutes: post.meta.readingTime })}
           </p>
+          {#if post.match}
+            {@const { before, match, after } = post.match.snippet}
+            <!-- Inline-size containment: the long snippet fills the row without widening the modal -->
+            <p lang="en" class="w-full truncate text-sm opacity-70 [contain:inline-size]">
+              {before}<mark class="bg-accent-600/20 text-inherit">{match}</mark>{after}
+            </p>
+          {/if}
         </a>
       </li>
     {/each}
