@@ -7,24 +7,21 @@ import * as v from "valibot";
  * @returns An array of posts
  */
 export function listPosts() {
-  try {
-    const rawPosts = Object.entries(import.meta.glob("./*.md", { eager: true, query: "?raw" }));
+  const rawPosts = Object.entries(import.meta.glob("./*.md", { eager: true, query: "?raw" }));
 
-    const allPosts = rawPosts.map(([path, module]) => {
-      return parsePost(module.default, path);
-    });
+  // A bad post throws (naming its file) rather than silently emptying the blog
+  const allPosts = rawPosts.map(([path, module]) => {
+    return parsePost(module.default, path);
+  });
 
-    const publishedPosts = dev
-      ? allPosts.map((p) => {
-          if (p.meta.publishedOn) return p;
-          return { ...p, meta: { ...p.meta, publishedOn: new Date() } };
-        })
-      : allPosts.filter((post) => !!post.meta.publishedOn);
+  const publishedPosts = dev
+    ? allPosts.map((p) => {
+        if (p.meta.publishedOn) return p;
+        return { ...p, meta: { ...p.meta, publishedOn: new Date() } };
+      })
+    : allPosts.filter((post) => !!post.meta.publishedOn);
 
-    return publishedPosts.sort((a, b) => b.meta.publishedOn.getTime() - a.meta.publishedOn.getTime());
-  } catch {
-    return [];
-  }
+  return publishedPosts.sort((a, b) => b.meta.publishedOn.getTime() - a.meta.publishedOn.getTime());
 }
 
 /**
@@ -142,7 +139,8 @@ function parsePost(content: string, path: string) {
   });
 
   if (!parsed.success) {
-    throw new Error(`Cannot parse file '${content}'`);
+    const issues = parsed.issues.map((issue) => `${v.getDotPath(issue) ?? "post"}: ${issue.message}`).join("; ");
+    throw new Error(`Cannot parse post '${path}': ${issues}`);
   }
 
   return parsed.output;
