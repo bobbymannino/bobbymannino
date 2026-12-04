@@ -1,3 +1,4 @@
+import type { Picture } from "@sveltejs/enhanced-img";
 import BSLFlashcards from "#lib/images/bsl-flashcards.png?enhanced&w=640";
 import CPCBureau from "#lib/images/cpc-bureau.png?enhanced&w=640";
 import CPCTravel from "#lib/images/cpc-travel.png?enhanced&w=640";
@@ -10,7 +11,8 @@ import Vikui from "#lib/images/vikui.png?enhanced&w=640";
 export type Project = {
   title: string;
   href?: string;
-  thumbnail: string;
+  /** An `?enhanced` image import, for `<enhanced:img>` */
+  thumbnail: Picture;
   year: number;
   languages: string[];
   status: "Released" | "Beta" | "Development" | "Private";

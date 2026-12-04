@@ -14,8 +14,9 @@ declare global {
 
     type Clsx = string | Record<string, boolean> | Clsx[];
   }
-}
 
-declare const __BUILD_DATE__: string;
+  /** ISO time the site was built, injected by Vite's `define` */
+  const __BUILD_DATE__: string;
+}
 
 export {};
