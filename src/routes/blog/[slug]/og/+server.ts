@@ -36,6 +36,7 @@ export const GET = async ({ params, url }) => {
       style: {
         width: "738px",
         height: "360px",
+        boxSizing: "border-box",
         backgroundColor: bg,
         borderBottom: "36px solid #0675ff",
         display: "flex",
