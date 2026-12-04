@@ -37,7 +37,7 @@ export const variables = defineEnvVars({
     schema: v.optional(v.pipe(v.string(), v.url()), "redis://127.0.0.1:6379"),
   },
   ANONYMOUS_LIKE_SECRET: {
-    description: "Secret used to sign anonymous like identifiers",
+    description: "Secret used to sign anonymous like identifiers. Required to start the server, but not to build",
     schema: v.optional(v.pipe(v.string(), v.minLength(32))),
   },
 });

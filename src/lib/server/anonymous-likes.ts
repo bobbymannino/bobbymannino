@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { dev } from "$app/env";
 import { ANONYMOUS_LIKE_SECRET } from "$app/env/private";
 import type { Cookies } from "@sveltejs/kit";
@@ -6,10 +6,23 @@ import type { Cookies } from "@sveltejs/kit";
 const COOKIE_NAME = "anonymous_like_id";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const secret = ANONYMOUS_LIKE_SECRET ?? randomBytes(32).toString("hex");
+
+/**
+ * Throws when the like secret is missing
+ *
+ * A random fallback would change on every restart, silently dropping everyone's likes, so the
+ * server refuses to start without it (see `init` in hooks.server.ts)
+ *
+ * @returns The secret used to sign anonymous like ids
+ */
+export function requireLikeSecret(): string {
+  if (!ANONYMOUS_LIKE_SECRET) throw new Error("ANONYMOUS_LIKE_SECRET must be set (at least 32 characters)");
+
+  return ANONYMOUS_LIKE_SECRET;
+}
 
 function sign(id: string): string {
-  return createHmac("sha256", secret).update(id).digest("hex");
+  return createHmac("sha256", requireLikeSecret()).update(id).digest("hex");
 }
 
 function readSignedId(value: string | undefined): string | null {
