@@ -33,7 +33,12 @@
 
 <svelte:window onkeydown={handleKeyDown} />
 
-<dialog {id} {onclose} bind:this={dialog} class="w-full max-w-full overscroll-contain bg-transparent pt-6 backdrop:bg-black/50">
+<dialog
+  {id}
+  {onclose}
+  bind:this={dialog}
+  class="w-full max-w-full overscroll-contain bg-transparent pt-6 backdrop:bg-black/50"
+>
   <div class="mx-auto w-full max-w-prose bg-zinc-50 p-6 dark:bg-zinc-800">
     {@render children()}
   </div>
