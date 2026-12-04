@@ -18,7 +18,14 @@ export const GET = async ({ params, url }) => {
 
   const publishedOn = post.meta.publishedOn || new Date();
   const meta = `${publishedOn.toLocaleDateString()} • ${post.meta.readingTime} min read • By Bobby Mannino`;
-  const { count: likes } = await getPostLikeStatus(params.slug, null);
+  // Likes are a nice-to-have: a Dragonfly outage must not break share previews
+  const likes = await Promise.race([
+    getPostLikeStatus(params.slug, null).then(
+      (status) => status.count,
+      () => 0,
+    ),
+    new Promise<number>((resolve) => setTimeout(() => resolve(0), 1000)),
+  ]);
   const heartIcon = `data:image/svg+xml,${encodeURIComponent(
     renderIcon(HeartIcon, { mode: "raw", size: 20 }).replaceAll("currentColor", metaColor),
   )}`;
