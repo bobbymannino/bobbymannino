@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { version } from "$app/env";
   import { goto } from "$app/navigation";
   import { navigating, page } from "$app/state";
   import Fuse from "fuse.js";
@@ -25,7 +26,8 @@
     if (!query.trim() || entriesRequested) return;
     entriesRequested = true;
 
-    fetch("/search.json")
+    // Versioned, so the browser keeps this build's index and a deploy fetches the new one
+    fetch(`/search.json?v=${encodeURIComponent(version)}`)
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`${response.status}`))))
       .then((json: SearchEntry[]) => (entries = json))
       .catch(() => (entriesRequested = false)); // Titles and tags still work; retry on the next keystroke
