@@ -1,5 +1,5 @@
 import hljs from "highlight.js";
-import { Marked, Renderer } from "marked";
+import { Marked, Renderer, type Tokens } from "marked";
 import { textToId, type Heading } from "#lib/headings.js";
 import { CheckIcon, DuplicateIcon, renderIcon } from "#lib/icons.js";
 
@@ -12,6 +12,9 @@ function escapeHtml(raw: string) {
     .replace(/'/g, "&#39;");
 }
 
+/** A heading token, carrying the unique id assigned in `renderMarkdown` */
+type HeadingToken = Tokens.Heading & { id?: string };
+
 const CHECK_ICON = renderIcon(CheckIcon);
 const DUPLICATE_ICON = renderIcon(DuplicateIcon);
 
@@ -20,9 +23,10 @@ let insideLink = false;
 
 const md = new Marked({ gfm: true }).use({
   renderer: {
-    heading({ tokens, depth, text: raw }) {
+    heading(token) {
+      const { tokens, depth, text: raw } = token;
       const text = this.parser.parseInline(tokens);
-      const id = textToId(raw);
+      const id = (token as HeadingToken).id ?? textToId(raw);
       const style = depth === 1 ? ` style="--vtn: post-title-${id}"` : "";
 
       return `<h${depth} id="${id}"${style}><a href="#${id}" data-heading-link tabindex="0" class="ring-on-focus-visible relative before:absolute before:right-[calc(100%+.25rem)] before:opacity-50 hover:underline hover:before:content-['#']">${text}</a></h${depth}>`;
@@ -69,13 +73,19 @@ const md = new Marked({ gfm: true }).use({
 export function renderMarkdown(markdown: string): { html: string; headings: Heading[] } {
   const tokens = md.lexer(markdown);
 
+  // Repeated headings (e.g. two "Example"s) get "-1", "-2"... so every id, and ToC link, is unique
+  const seen = new Map<string, number>();
+
   const headings = tokens
-    .filter((token) => token.type === "heading")
-    .map((token) => ({
-      text: token.text.replace(/[`*]/g, ""),
-      level: token.depth,
-      id: textToId(token.text),
-    }));
+    .filter((token): token is HeadingToken => token.type === "heading")
+    .map((token) => {
+      const base = textToId(token.text);
+      const count = seen.get(base) ?? 0;
+      seen.set(base, count + 1);
+      token.id = count ? `${base}-${count}` : base;
+
+      return { text: token.text.replace(/[`*]/g, ""), level: token.depth, id: token.id };
+    });
 
   return { html: md.parser(tokens), headings };
 }
