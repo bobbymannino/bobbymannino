@@ -5,8 +5,6 @@ tagline: "Grab and go with regex"
 tags: ["regex"]
 ---
 
-# Regex Capture Groups
-
 ## What are Regex Capture Groups?
 
 Regex capture groups are a powerful feature of regular expressions that allow

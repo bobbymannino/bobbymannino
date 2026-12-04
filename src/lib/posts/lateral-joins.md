@@ -5,8 +5,6 @@ publishedOn: 2025-04-25
 tags: ["sql"]
 ---
 
-# Lateral Joins
-
 ## What is a Lateral Join
 
 A lateral join is a modifier on a join subquery to help pass data from the outer

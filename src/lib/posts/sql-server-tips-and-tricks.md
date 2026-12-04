@@ -5,8 +5,6 @@ tagline: "4 SQL Server Tips & Tricks"
 tags: ["sql", "tips", "sql-server"]
 ---
 
-# SQL Server Tips & Tricks
-
 There are many different versions and dialects of SQL: PostgreSQL, MySQL,
 SQLite, SQL Server and many more. In this post I will go over a few useful tips
 that may come in handy when working with SQL Server.

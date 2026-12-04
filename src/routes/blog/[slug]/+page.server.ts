@@ -25,7 +25,7 @@ export const load: PageServerLoad = async ({ params, parent }) => {
     .slice(0, 2)
     .map(({ post }) => post);
 
-  const { html, headings } = renderMarkdown(post.content);
+  const { html, headings } = renderMarkdown(post.content, post.meta.title);
 
   return {
     post: { meta: post.meta },

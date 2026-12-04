@@ -5,8 +5,6 @@ tagline: "What are open source licenses and what are the differences?"
 tags: ["licenses"]
 ---
 
-# Popular Open Source Licenses Explained
-
 ## What is a License
 
 A license (in the context of software) is a legal agreement that defines how a

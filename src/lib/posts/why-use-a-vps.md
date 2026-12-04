@@ -5,8 +5,6 @@ tagline: "Why you should use a VPS"
 tags: ["vps", "hosting", "postgres"]
 ---
 
-# Why use a VPS?
-
 Before I was aware of VPS's I used netlify and Vercel to host any sites, I also
 used things like Supabase and Firebase for databases. It didn't cost much
 because I wasn't actually using a lot, bandwidth wasn't a worry, storage was not

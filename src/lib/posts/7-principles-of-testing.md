@@ -5,8 +5,6 @@ tagline: "What are the 7 guideline principles of software testing?"
 tags: ["tests"]
 ---
 
-# 7 Principles of Software Testing
-
 In software testing, there are 7 different guideline principles that are used to
 help guide the testing process. These principles are:
 

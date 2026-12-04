@@ -5,8 +5,6 @@ publishedOn: 2026-01-14
 tags: ["project-management"]
 ---
 
-# Project Planning
-
 This blog post is by no means an instruction manual on how to plan a project. It
 is just the way I go about planning a project and why.
 

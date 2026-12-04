@@ -5,8 +5,6 @@ tagline: "Learn why and how to rollback in SQL"
 tags: ["sql"]
 ---
 
-# Rollback in SQL
-
 When working with SQL we often use raw SQL to interact with the database, this
 can be to insert rows or delete rows sometimes. But how can you be sure that you
 won't accidentally cause an issue? There is a feature in SQL called

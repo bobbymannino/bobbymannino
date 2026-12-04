@@ -5,8 +5,6 @@ tags: ["github", "ci/cd"]
 publishedOn: 2026-08-08
 ---
 
-# Github Release Workflow
-
 GitHub releases is a way to turn a Git tag into a versioned, shareable snapshot
 of your repository complete with release notes, downloadable assets, and a
 changelog. Instead of manually drafting notes and publishing through the GitHub

@@ -5,8 +5,6 @@ tagline: "What are the different types of software tests?"
 tags: ["tests"]
 ---
 
-# Types of Software Tests
-
 There are lots of ways to classify software testing, but for this post I will
 explain static and dynamic testing, along with some examples for each.
 

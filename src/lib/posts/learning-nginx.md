@@ -5,8 +5,6 @@ tags: ["nginx"]
 publishedOn: 2026-01-28
 ---
 
-# Learning Nginx
-
 ## What is Nginx
 
 Nginx is a high-performance web server and reverse proxy server. It is known for

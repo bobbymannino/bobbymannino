@@ -5,8 +5,6 @@ tagline: "You can't do this in JavaScript!"
 tags: ["pascal"]
 ---
 
-# Pascal Function Overloading
-
 ## What is Function Overloading?
 
 In programming you may come across 2 or more functions that are named the same

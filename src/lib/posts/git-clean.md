@@ -5,8 +5,6 @@ tagline: "Clean up your local git repository"
 tags: ["git", "cli"]
 ---
 
-# Git Clean
-
 ## What is Git Clean
 
 Git clean is a command-line tool that allows you to remove untracked files and

@@ -7,8 +7,6 @@ thumbnailSrc: "raycast.png"
 thumbnailAlt: "Raycast"
 ---
 
-# My Raycast Setup
-
 ## What is Raycast?
 
 [Raycast](https://raycast.com), in my opinion, is the best best utility you can

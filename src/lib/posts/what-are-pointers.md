@@ -5,8 +5,6 @@ tagline: "Reference variables by their memory address"
 tags: ["pointers", "c"]
 ---
 
-# What are Pointers?
-
 Pointers are a way or referencing a memory address. They allow you to directly
 manipulate memory locations and are essential for low-level programming tasks.
 

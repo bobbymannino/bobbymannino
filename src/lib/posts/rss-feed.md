@@ -5,8 +5,6 @@ tagline: "This blog now has an RSS feed!"
 tags: ["rss"]
 ---
 
-# RSS Feed
-
 This blog now has an RSS feed! You can access it here:
 [bobman.dev/blog.xml](/blog.xml).
 

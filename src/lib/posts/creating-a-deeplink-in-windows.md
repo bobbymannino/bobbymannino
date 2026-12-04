@@ -5,8 +5,6 @@ tagline: "What is white/black/gray box testing?"
 tags: ["deep-links"]
 ---
 
-# Creating a Deep-link in Windows
-
 ## What is a Deep-link
 
 A deep-link is a URL that allows you to navigate directly to a specific page or

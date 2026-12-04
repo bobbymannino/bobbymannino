@@ -5,8 +5,6 @@ tagline: "Atomicity, Consistency, Isolation and Durability"
 tags: ["database", "acid"]
 ---
 
-# ACID Databases
-
 ACID is an acronym that stands for Atomicity, Consistency, Isolation, and
 Durability. These are the four key properties of a transaction in a database
 system. A transaction is a sequence of operations that are executed as a single

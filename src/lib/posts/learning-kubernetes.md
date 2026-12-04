@@ -5,8 +5,6 @@ tags: ["kubernetes", "docker", "nginx"]
 publishedOn: 2026-07-20
 ---
 
-# Learning Kubernetes
-
 I was handed a project that, in short, required me to create a HTTP API that
 authorized users could access from anywhere. For this post I will not go over
 the API itself. Instead, imagine that `api-img:latest` is a valid Docker image

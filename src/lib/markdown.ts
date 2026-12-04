@@ -127,13 +127,18 @@ const md = new Marked({ gfm: true }).use({
  * Renders a post's markdown to HTML, collecting its headings on the way
  *
  * @param markdown The markdown body of a post
+ * @param title The post's title, rendered by the page as its h1 and listed first in the headings
  * @returns The rendered HTML and a flat list of its headings
  */
-export function renderMarkdown(markdown: string): { html: string; headings: Heading[] } {
+export function renderMarkdown(markdown: string, title?: string): { html: string; headings: Heading[] } {
   const tokens = md.lexer(markdown);
 
   // Repeated headings (e.g. two "Example"s) get "-1", "-2"... so every id, and ToC link, is unique
   const seen = new Map<string, number>();
+
+  // The page renders the title (from frontmatter) as the h1, so it leads the headings and claims its id first
+  const titleHeading = title ? { text: title, level: 1, id: textToId(title) } : null;
+  if (titleHeading) seen.set(titleHeading.id, 1);
 
   const headings = tokens
     .filter((token): token is HeadingToken => token.type === "heading")
@@ -146,5 +151,5 @@ export function renderMarkdown(markdown: string): { html: string; headings: Head
       return { text: token.text.replace(/[`*]/g, ""), level: token.depth, id: token.id };
     });
 
-  return { html: md.parser(tokens), headings };
+  return { html: md.parser(tokens), headings: titleHeading ? [titleHeading, ...headings] : headings };
 }

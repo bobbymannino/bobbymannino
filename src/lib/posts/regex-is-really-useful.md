@@ -7,8 +7,6 @@ thumbnailAlt: "Regex"
 tags: ["regex"]
 ---
 
-# Regex is Really Useful
-
 Regex is a really useful tool that I have not utilised enough, hopefully with
 this post as a guide I can incorporate it more into my workflow.
 

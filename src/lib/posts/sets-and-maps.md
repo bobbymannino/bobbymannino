@@ -5,8 +5,6 @@ tagline: "What are sets and maps? And when to use them?"
 tags: ["maps", "sets"]
 ---
 
-# Sets and Maps
-
 ## Sets
 
 ### What is a Set?

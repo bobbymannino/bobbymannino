@@ -5,8 +5,6 @@ tagline: "Decouple classes from their type using interfaces"
 tags: ["oop", "pascal"]
 ---
 
-# Object Pascal Interfaces
-
 ## What is an Interface?
 
 An interface is a type that can be used to define the blueprint for a class. A

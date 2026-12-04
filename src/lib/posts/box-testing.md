@@ -7,8 +7,6 @@ thumbnailSrc: "box-testing.png"
 thumbnailAlt: "A black, gray, and white box"
 ---
 
-# Box Testing
-
 ## Black Box Testing
 
 Black box testing is a technique used to test a system/application's

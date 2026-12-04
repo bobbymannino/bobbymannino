@@ -5,8 +5,6 @@ tagline: "Learn the basic usage and commands for Dockerfile"
 tags: ["docker"]
 ---
 
-# Dockerfile Basics
-
 ## What is Dockerfile
 
 Dockerfile is a file used by [Docker](https://www.docker.com) to build your

@@ -7,8 +7,6 @@ thumbnailSrc: "object-pascal-basics.png"
 thumbnailAlt: "Object pascal basics in Delphi"
 ---
 
-# Object Pascal Basics
-
 Object Pascal is a programming language that is part of the Delphi development
 environment. It is an object-oriented language that is based on the Pascal
 programming language. Object Pascal is used to create applications for Windows,

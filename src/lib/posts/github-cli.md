@@ -5,8 +5,6 @@ tagline: "Practicing the GitHub CLI"
 tags: ["github", "cli"]
 ---
 
-# GitHub CLI
-
 ## What is the GitHub CLI?
 
 The GitHub CLI is useful for things like cloning repos but also making actions

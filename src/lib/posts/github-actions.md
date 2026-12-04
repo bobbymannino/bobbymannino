@@ -7,8 +7,6 @@ thumbnailSrc: "github-actions.jpg"
 thumbnailAlt: "GitHub Actions"
 ---
 
-# GitHub Actions
-
 ## What are GitHub Actions?
 
 GitHub Actions is a CI/CD (Continuous Integration/Continuous Deployment) service

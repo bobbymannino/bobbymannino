@@ -6,8 +6,6 @@ series: which-editor
 tags: ["zed", "vscode", "vim", "editor"]
 ---
 
-# Which Editor (2024)
-
 ## VS Code
 
 ### VS Code Advantages

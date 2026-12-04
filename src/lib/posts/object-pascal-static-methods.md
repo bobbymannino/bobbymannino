@@ -5,8 +5,6 @@ tagline: "What are static methods and how can I use them?"
 tags: ["oop", "pascal"]
 ---
 
-# Object Pascal Static Methods
-
 ## What is a Static Method?
 
 A static method is a method (function/procedure) that can be executed from

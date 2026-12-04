@@ -5,8 +5,6 @@ tagline: "Learning the git CLI, and why it's better then a GUI"
 tags: ["git", "cli"]
 ---
 
-# Git CLI
-
 ## Why use the Git CLI?
 
 Using the git CLI at first was difficult, going from using the built-in tab in

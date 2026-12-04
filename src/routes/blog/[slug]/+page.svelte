@@ -5,6 +5,7 @@
   import JsonLd from "#components/json-ld.svelte";
   import Markdown from "#components/markdown.svelte";
   import Meta from "#components/meta.svelte";
+  import { textToId } from "#lib/headings.js";
   import { blogPosting } from "#lib/json-ld.js";
   import { m } from "#lib/paraglide/messages.js";
   import { lastModified } from "#lib/posts/index.js";
@@ -18,6 +19,9 @@
   import Toc from "./toc.svelte";
 
   let { data }: PageProps = $props();
+
+  // The title heading's id, as listed first in the table of contents
+  const titleId = $derived(data.headings[0]?.id ?? textToId(data.post.meta.title));
 
   const URL = URLS.split(",")[0];
 
@@ -107,6 +111,14 @@
           </a>
         {/if}
         <!-- Posts are only written in English, whatever the interface language -->
+        <h1 lang="en" id={titleId} style:--vtn="post-title-{titleId}">
+          <a
+            href="#{titleId}"
+            tabindex="0"
+            class="ring-on-focus-visible relative before:absolute before:right-[calc(100%+.25rem)] before:opacity-50 hover:underline hover:before:content-['#']"
+            >{data.post.meta.title}</a
+          >
+        </h1>
         <div lang="en">
           <Markdown html={data.html} />
         </div>

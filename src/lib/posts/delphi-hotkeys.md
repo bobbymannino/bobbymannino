@@ -5,8 +5,6 @@ tagline: "Time is money"
 tags: ["hotkeys", "delphi"]
 ---
 
-# Delphi Hotkeys
-
 I'm a sole Mac user so when I started to use
 [Delphi](https://www.embarcadero.com/products/delphi) on Windows I was surprised
 to see that not some but 95% of keyboard shortcuts are completely different. So

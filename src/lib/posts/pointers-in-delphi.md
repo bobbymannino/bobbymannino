@@ -5,8 +5,6 @@ tagline: "How to use pointers in Delphi"
 tags: ["pointers", "delphi"]
 ---
 
-# Pointers in Delphi
-
 If your not too sure what a pointer is I have written another post on that
 [here](/blog/what-are-pointers). Once you have an understanding of pointers it
 will be easier to understand how they work in Delphi.

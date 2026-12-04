@@ -5,8 +5,6 @@ tagline: "Learning what is and how to use window functions in postgres"
 tags: ["postgres", "sql"]
 ---
 
-# Postgres Window Functions
-
 ## What is a Window Function?
 
 A window function is a function that in SQL that is used to perform calculations

@@ -5,8 +5,6 @@ tagline: "Backing up every config file"
 tags: ["config", "backup", "shell"]
 ---
 
-# Config Files
-
 I have taken the time to look in more details about config files, how they are
 stored and where they are stored. It turns out nearly every service uses a
 different format or location so how can i save them all in one place for peace

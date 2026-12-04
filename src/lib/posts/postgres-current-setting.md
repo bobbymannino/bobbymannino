@@ -5,8 +5,6 @@ tagline: "Session/transaction variables in postgres"
 tags: ["sql", "postgres"]
 ---
 
-# Postgres Current Setting
-
 Using `current_setting` in postgres is a way of obtaining session/transaction
 variables. This is incredibly useful for debugging and understanding the
 environment in which your queries are running.

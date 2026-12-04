@@ -5,8 +5,6 @@ publishedOn: 2026-10-05
 tags: ["rust", "esp32", "hardware"]
 ---
 
-# Rust ESP32 Examples
-
 [github.com/bobbymannino/esp32-rust-examples](https://github.com/bobbymannino/esp32-rust-examples)
 
 ## The Setup

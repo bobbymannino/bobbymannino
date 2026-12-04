@@ -5,8 +5,6 @@ tagline: "Learn the most common of Rust's ownership models"
 tags: ["rust"]
 ---
 
-# Rust: Rc v Arc v Mutex
-
 ## What is `Rc`
 
 `Rc` stands for **Reference Counted** and provides a way for a variable to have

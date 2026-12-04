@@ -5,8 +5,6 @@ publishedOn: 2025-03-17
 tags: ["pascal"]
 ---
 
-# Pascal Basics
-
 Note: pascal is case-insensitive programming language
 
 ## File Layout

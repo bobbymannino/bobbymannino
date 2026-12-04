@@ -6,8 +6,6 @@ tagline:
 tags: ["rust"]
 ---
 
-# Rust: Errors and Options
-
 Rust does not have `null` and it does not have exceptions. Instead it leans on
 two enums from the standard library: `Option<T>` for values that might be
 absent, and `Result<T, E>` for operations that might fail. The compiler forces

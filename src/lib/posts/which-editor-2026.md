@@ -6,8 +6,6 @@ series: which-editor
 tags: ["zed", "vscode", "vim", "athas", "cursor", "editor"]
 ---
 
-# Which Editor (2026)
-
 ## Introduction
 
 I wrote my [first editor choice post](/blog/which-editor-2024) back in 2024 and

@@ -5,8 +5,6 @@ tagline: "Generate a series of numbers between 2 intervals"
 tags: ["sql", "sql-server"]
 ---
 
-# SQL Server `GENERATE_SERIES`
-
 ## What does it do?
 
 `GENERATE_SERIES` is a SQL Server function to create a series of numbers between

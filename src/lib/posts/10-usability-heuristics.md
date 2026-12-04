@@ -6,8 +6,6 @@ tagline:
 tags: ["hci", "ui", "ux"]
 ---
 
-# 10 Usability Heuristics
-
 These 10 principles are designed to guide the design of user interfaces that are
 easy to use and understand. They were set out by a man called Jakob Nielsen
 in 1994.

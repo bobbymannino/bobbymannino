@@ -7,8 +7,6 @@ thumbnailSrc: "uart.png"
 thumbnailAlt: "UART Protocol"
 ---
 
-# UART Protocol
-
 ## What is the UART Protocol?
 
 The UART protocol is a serial communication protocol that allows data to be

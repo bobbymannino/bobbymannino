@@ -5,8 +5,6 @@ tagline: "Access data from a previous row in SQL"
 tags: ["sql"]
 ---
 
-# SQL `LAG` Function
-
 ## What is `LAG`?
 
 The `LAG` function is a window function in SQL that allows you to access data

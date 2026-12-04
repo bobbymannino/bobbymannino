@@ -5,8 +5,6 @@ tagline: "Using espflash to read and write persistant storage"
 tags: ["esp32", "hardware", "cli"]
 ---
 
-# `espflash` Commands
-
 ## What is `espflash`
 
 `espflash` is a command provided by the `esptool` package. It is used to flash

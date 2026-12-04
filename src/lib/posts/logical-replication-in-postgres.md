@@ -6,8 +6,6 @@ tags: ["sql", "postgres"]
 publishedOn: 2026-07-22
 ---
 
-# Logical Replication in Postgres
-
 A Postgres publication/subscription replicates changes between Postgres
 Databases. This is called **logical replication**. A publication defines the
 tables and operations a source database publishes; a subscription connects a

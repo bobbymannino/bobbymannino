@@ -5,8 +5,6 @@ tagline: "Serve results in pages that don't take ages"
 tags: ["sql", "sql-server"]
 ---
 
-# SQL Server Pagination
-
 ## What is Pagination?
 
 Sometimes it isn't necessary to have pages, for instance as of writing this post

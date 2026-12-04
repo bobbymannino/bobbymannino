@@ -5,8 +5,6 @@ tagline: "Stop wrestling with mixed error types and start adding context"
 tags: ["rust"]
 ---
 
-# Rust: anyhow
-
 Once you have written a bit of Rust you start to notice the same friction over
 and over: every fallible function returns a different error type, and the `?`
 operator only works when those types line up. You can solve this by hand with
