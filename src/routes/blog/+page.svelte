@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { replaceState } from "$app/navigation";
   import { page } from "$app/state";
   import { onMount } from "svelte";
   import BlogPostCard from "#components/blog-post-card.svelte";
@@ -10,12 +11,34 @@
 
   let { data }: { data: PageData } = $props();
 
-  let sortBy = $state("date-desc");
-  let tags = $state([]);
+  const SORT_OPTIONS = ["-date", "date", "title", "-title", "readingTime", "-readingTime"];
+  const DEFAULT_SORT = "-date";
 
+  let sortBy = $state(DEFAULT_SORT);
+  let tags = $state<string[]>([]);
+  let mounted = $state(false);
+
+  // The page is prerendered, so the query string can only be read in the browser
   onMount(() => {
-    sortBy = page.url.searchParams.get("sortBy") || "-date";
-    tags = page.url.searchParams.get("tags")?.split(",") || [];
+    const sortParam = page.url.searchParams.get("sortBy");
+    if (sortParam && SORT_OPTIONS.includes(sortParam)) sortBy = sortParam;
+    tags = page.url.searchParams.get("tags")?.split(",").filter(Boolean) ?? [];
+    mounted = true;
+  });
+
+  // Keep the URL in step with the controls, so a sorted or filtered view can be shared
+  $effect(() => {
+    if (!mounted) return;
+
+    const url = new URL(window.location.href);
+
+    if (sortBy === DEFAULT_SORT) url.searchParams.delete("sortBy");
+    else url.searchParams.set("sortBy", sortBy);
+
+    if (tags.length) url.searchParams.set("tags", tags.join(","));
+    else url.searchParams.delete("tags");
+
+    if (url.href !== window.location.href) replaceState(url, page.state);
   });
 
   let sortedPosts = $derived(
