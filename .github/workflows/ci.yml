@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch or pull request supersedes a run in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - run: bun install --frozen-lockfile
+
+      # The build validates env vars; the example file has safe placeholders for all of them
+      - run: cp .env.example .env
+
+      - run: bun run lint
+      - run: bun run test
+
+      # Build before checking types: the build generates the gitignored paraglide (i18n) modules
+      - run: bun run build
+      - run: bun run check
