@@ -53,8 +53,10 @@
 
 <svelte:head>
   <meta property="article:author" content="Bobby Mannino" />
-  <meta property="article:published_time" content={data.post.meta.publishedOn.toString()} />
-  <meta property="article:tag" content={data.post.meta.tags.join(", ")} />
+  <meta property="article:published_time" content={data.post.meta.publishedOn.toISOString()} />
+  {#each data.post.meta.tags as tag (tag)}
+    <meta property="article:tag" content={tag} />
+  {/each}
 </svelte:head>
 
 <Meta
