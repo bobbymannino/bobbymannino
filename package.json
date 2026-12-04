@@ -1,6 +1,6 @@
 {
   "name": "bobbymannino",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "type": "module",
   "imports": {
@@ -20,33 +20,33 @@
   },
   "dependencies": {
     "@giscus/svelte": "^3.1.0",
-    "@sentry/sveltekit": "^11.15.0",
-    "central-icons": "npm:@central-icons-svelte/square-filled-radius-0-stroke-2@^1.2.61",
-    "marked": "^18.2.1",
-    "satori": "^0.63.2",
+    "@sentry/sveltekit": "^11.21.0",
+    "central-icons": "npm:@central-icons-svelte/square-filled-radius-0-stroke-2@^1.2.73",
+    "marked": "^18.4.0",
+    "satori": "^0.64.3",
     "satori-html": "^0.3.2",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@inlang/paraglide-js": "^3.2.2",
-    "@sveltejs/adapter-bun": "^1.0.2",
+    "@sveltejs/adapter-bun": "^1.0.3",
     "@sveltejs/enhanced-img": "^1.0.1",
-    "@sveltejs/kit": "^3.4.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/bun": "^1.4.4",
-    "@typescript/native": "npm:typescript@7",
+    "@types/bun": "^1.4.5",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "fuse.js": "^7.5.0",
     "highlight.js": "^11.12.0",
-    "oxfmt": "^0.77.0",
-    "oxlint": "^1.94.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "runed": "^0.38.0",
-    "svelte": "^5.58.0",
-    "svelte-check": "^4.7.8",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.9",
     "svelte-inview": "^4.0.5",
     "tailwindcss": "^4.3.5",
     "typescript": "~6",
     "valibot": "^1.5.0",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   }
 }
