@@ -8,15 +8,18 @@
   import { m } from "#lib/paraglide/messages.js";
   import { getLocale, localizeHref } from "#lib/paraglide/runtime.js";
   import { lastModified } from "#lib/posts/index.js";
-  import { getSeries } from "#lib/posts/series.js";
+  import type { PageData } from "./$types";
 
   type Post = App.PageData["posts"][number];
+  type SeriesNav = PageData["seriesNav"];
 
   type Props = {
     post: Post;
+    /** Where the post sits in its series, if it's in one */
+    series: SeriesNav | null;
   };
 
-  let { post }: Props = $props();
+  let { post, series }: Props = $props();
 
   const URL = URLS.split(",")[0];
 
@@ -24,8 +27,6 @@
     const modified = lastModified(post.meta);
     return modified > post.meta.publishedOn ? modified : null;
   });
-
-  const series = $derived(post.meta.series ? getSeries(post.meta.series) : null);
 
   const canShare = $derived(typeof navigator !== "undefined" && "share" in navigator);
 
@@ -59,11 +60,11 @@
 <div class="space-y-3">
   {#if series}
     <a
-      href={localizeHref(resolve("/blog/series/[slug]", { slug: series.slug }))}
+      href={localizeHref(resolve("/blog/series/[slug]", { slug: series.series.slug }))}
       tabindex="0"
       class="bg-accent-600 ring-on-focus-visible hover:bg-accent-700 inline-block w-fit px-2 py-1 text-sm text-white focus-visible:ring-offset-2 active:scale-95"
     >
-      {m.part_of_series({ series: series.title })}
+      {m.series_part({ part: series.part, total: series.total, series: series.series.title })}
     </a>
   {/if}
 

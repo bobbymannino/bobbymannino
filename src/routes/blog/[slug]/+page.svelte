@@ -13,6 +13,7 @@
   import Info from "./info.svelte";
   import NextPrev from "./next-prev.svelte";
   import RelatedPosts from "./related-posts.svelte";
+  import SeriesNav from "./series-nav.svelte";
   import Timeline from "./timeline.svelte";
   import Toc from "./toc.svelte";
 
@@ -82,7 +83,7 @@
 
   <div class="min-w-0 space-y-6">
     <div class="card">
-      <Info post={data.post} />
+      <Info post={data.post} series={data.seriesNav} />
 
       <hr />
 
@@ -109,6 +110,9 @@
         <div lang="en">
           <Markdown html={data.html} />
         </div>
+        {#if data.seriesNav && data.seriesNav.total > 1}
+          <SeriesNav series={data.seriesNav} />
+        {/if}
         <NextPrev nextPost={data.nextPost} prevPost={data.prevPost} />
       </article>
     </div>
