@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import Giscus from "@giscus/svelte";
   import { m } from "#lib/paraglide/messages.js";
   import { getLocale } from "#lib/paraglide/runtime.js";
@@ -20,14 +21,15 @@
 <section class="card space-y-4">
   <h2 id="comments"><a href="#comments" class="hover:underline">{m.comments()}</a></h2>
 
+  <!-- One thread per post, shared by every locale -->
   <Giscus
     id="giscus-comments"
-    term="Comments"
-    mapping="pathname"
+    term="blog/{page.params.slug}"
+    mapping="specific"
     repo="bobbymannino/bobbymannino"
     category="Blog"
     loading="lazy"
-    strict="0"
+    strict="1"
     emitMetadata="0"
     reactionsEnabled="0"
     categoryId="DIC_kwDOMjo6Ds4C8tmA"
