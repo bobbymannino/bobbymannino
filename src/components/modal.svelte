@@ -21,6 +21,25 @@
     dialog.showModal();
   }
 
+  /** Whether the current press started on the background, so a drag out of the content doesn't close it */
+  let pressedBackground = false;
+  /** Whether the current press ended on the background, so a drag into the content doesn't close it */
+  let releasedBackground = false;
+
+  // The backdrop, and the transparent dialog around the content box, both report the dialog as the target
+  function handlePointerDown(event: PointerEvent) {
+    pressedBackground = event.target === dialog;
+  }
+
+  function handlePointerUp(event: PointerEvent) {
+    releasedBackground = event.target === dialog;
+  }
+
+  function handleClick(event: MouseEvent) {
+    if (pressedBackground && releasedBackground && event.target === dialog) close();
+    pressedBackground = releasedBackground = false;
+  }
+
   type Props = {
     /** Stays put above the body */
     header?: Snippet;
@@ -41,6 +60,9 @@
 <dialog
   {id}
   {onclose}
+  onpointerdown={handlePointerDown}
+  onpointerup={handlePointerUp}
+  onclick={handleClick}
   bind:this={dialog}
   class="w-full max-w-full overflow-hidden bg-transparent pt-6 backdrop:bg-black/50"
 >
