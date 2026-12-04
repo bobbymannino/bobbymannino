@@ -1,12 +1,28 @@
 import { dev } from "$app/env";
 import * as v from "valibot";
 
+/** Posts parsed on first use; the markdown is bundled, so it can't change while the server runs */
+let posts: Post[] | undefined;
+let postsBySlug: Map<string, Post> | undefined;
+
 /**
  * Returns an array of posts, newest first
  *
  * @returns An array of posts
  */
-export function listPosts() {
+export function listPosts(): Post[] {
+  posts ??= parsePosts();
+
+  // A copy, so a caller sorting or filtering in place can't reorder the cache
+  return [...posts];
+}
+
+/**
+ * Parses every markdown post, keeping only published ones outside dev
+ *
+ * @returns An array of posts, newest first
+ */
+function parsePosts() {
   const rawPosts = Object.entries(import.meta.glob("./*.md", { eager: true, query: "?raw" }));
 
   // A bad post throws (naming its file) rather than silently emptying the blog
@@ -40,7 +56,9 @@ export function listPostMetas(): PostMeta[] {
  * @returns The matching post, or undefined if none exists
  */
 export function getPost(slug: string) {
-  return listPosts().find((post) => post.meta.slug === slug) ?? null;
+  postsBySlug ??= new Map(listPosts().map((post) => [post.meta.slug, post]));
+
+  return postsBySlug.get(slug) ?? null;
 }
 
 /**
