@@ -18,6 +18,55 @@ type HeadingToken = Tokens.Heading & { id?: string };
 const CHECK_ICON = renderIcon(CheckIcon);
 const DUPLICATE_ICON = renderIcon(DuplicateIcon);
 
+/**
+ * Reads a code fence's info string, e.g. `ts title=src/foo.ts {2,4-6}`
+ *
+ * @param info Everything after the opening backticks
+ * @returns The language, an optional file name (`title=`) and the 1-based lines to highlight (`{...}`)
+ */
+export function parseCodeInfo(info: string) {
+  const first = info.trim().match(/^[^\s{]+/)?.[0] ?? "";
+  const language = first.includes("=") ? "" : first;
+
+  const titleMatch = info.match(/(?:^|\s)title=(?:"([^"]*)"|'([^']*)'|(\S+))/);
+  const title = titleMatch ? (titleMatch[1] ?? titleMatch[2] ?? titleMatch[3]) : null;
+
+  const highlightedLines = new Set<number>();
+  const ranges = info.match(/\{([\d\s,-]+)\}/)?.[1] ?? "";
+
+  for (const range of ranges.split(",")) {
+    const [start, end = start] = range.split("-").map((n) => Number.parseInt(n, 10));
+    if (!Number.isInteger(start) || !Number.isInteger(end)) continue;
+    for (let line = start; line <= end; line++) highlightedLines.add(line);
+  }
+
+  return { language, title, highlightedLines };
+}
+
+/**
+ * Splits highlight.js output into lines, each with balanced tags
+ *
+ * A token can span lines (e.g. a block comment), so spans still open at a line's end are closed
+ * there and reopened at the start of the next line
+ *
+ * @param html highlight.js output (text and `<span>`s only)
+ * @returns One self-contained HTML string per line
+ */
+export function splitHighlightedLines(html: string) {
+  const open: string[] = [];
+
+  return html.split("\n").map((line) => {
+    const reopened = open.join("") + line;
+
+    for (const [tag] of line.matchAll(/<span[^>]*>|<\/span>/g)) {
+      if (tag.startsWith("</")) open.pop();
+      else open.push(tag);
+    }
+
+    return reopened + "</span>".repeat(open.length);
+  });
+}
+
 /** Whether the renderer is currently rendering the content of a link */
 let insideLink = false;
 
@@ -33,12 +82,22 @@ const md = new Marked({ gfm: true }).use({
     },
 
     code({ text, lang }) {
-      const language = (lang || "").trim();
+      const { language, title, highlightedLines } = parseCodeInfo(lang ?? "");
       const highlighted = hljs.getLanguage(language)
         ? hljs.highlight(text, { language }).value
         : hljs.highlightAuto(text).value;
 
-      return `<div data-code-block class="max-w-full overflow-x-auto"><div class="flex items-center justify-between border-b border-zinc-300 bg-zinc-200 p-2 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"><span class="uppercase">${escapeHtml(language)}</span><button type="button" data-copy title="Copy code to the clipboard" class="ring-on-focus-visible hover:text-accent-600 active:text-accent-700 flex cursor-pointer items-center gap-1 active:scale-95"><span data-copy-state="idle" class="flex items-center gap-1">${DUPLICATE_ICON}<span>Copy</span></span><span data-copy-state="done" class="flex items-center gap-1">${CHECK_ICON}<span>Copied</span></span></button></div><pre><code class="hljs">${highlighted}</code></pre></div>`;
+      const body = highlightedLines.size
+        ? splitHighlightedLines(highlighted)
+            .map((line, i) => (highlightedLines.has(i + 1) ? `<span data-highlighted-line>${line}</span>` : line))
+            .join("\n")
+        : highlighted;
+
+      const label = title
+        ? `<span class="flex items-baseline gap-2"><span class="font-mono">${escapeHtml(title)}</span>${language ? `<span class="uppercase opacity-60">${escapeHtml(language)}</span>` : ""}</span>`
+        : `<span class="uppercase">${escapeHtml(language)}</span>`;
+
+      return `<div data-code-block class="max-w-full overflow-x-auto"><div class="flex items-center justify-between border-b border-zinc-300 bg-zinc-200 p-2 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">${label}<button type="button" data-copy title="Copy code to the clipboard" class="ring-on-focus-visible hover:text-accent-600 active:text-accent-700 flex cursor-pointer items-center gap-1 active:scale-95"><span data-copy-state="idle" class="flex items-center gap-1">${DUPLICATE_ICON}<span>Copy</span></span><span data-copy-state="done" class="flex items-center gap-1">${CHECK_ICON}<span>Copied</span></span></button></div><pre><code class="hljs">${body}</code></pre></div>`;
     },
 
     link({ href, title, tokens }) {

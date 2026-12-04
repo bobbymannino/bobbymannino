@@ -315,6 +315,16 @@
     @apply blog-post-table;
   }
 
+  /* Lines marked with {n} in a code fence; stretches across the code's padding to the block's edges */
+  [data-highlighted-line] {
+    display: inline-block;
+    width: calc(100% + 2em);
+    margin-inline: -1em;
+    padding-inline: calc(1em - 3px) 1em;
+    border-left: 3px solid var(--color-accent-600);
+    background: color-mix(in oklab, var(--color-accent-600) 12%, transparent);
+  }
+
   [data-copy] [data-copy-state="done"],
   [data-copy][data-copied] [data-copy-state="idle"] {
     display: none;
