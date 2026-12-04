@@ -16,9 +16,14 @@ export const load: PageServerLoad = async ({ params, parent }) => {
   const post = getPost(params.slug);
   if (!post) error(404, "Sorry, we couldn't find that post");
 
+  // Most tags in common first; ties keep the newest-first order (the sort is stable)
   const relatedPosts = posts
-    .filter((p, i) => i !== postIdx && p.meta.tags.some((t) => post.meta.tags.includes(t)))
-    .slice(0, 2);
+    .filter((_, i) => i !== postIdx)
+    .map((p) => ({ post: p, shared: p.meta.tags.filter((t) => post.meta.tags.includes(t)).length }))
+    .filter(({ shared }) => shared > 0)
+    .sort((a, b) => b.shared - a.shared)
+    .slice(0, 2)
+    .map(({ post }) => post);
 
   const { html, headings } = renderMarkdown(post.content);
 
