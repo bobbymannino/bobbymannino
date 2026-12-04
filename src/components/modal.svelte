@@ -70,3 +70,10 @@
     }
   }
 </style> -->
+
+<style>
+  /* Lock the page behind an open modal so scrolling only ever moves the modal */
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+</style>
