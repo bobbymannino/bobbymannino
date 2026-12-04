@@ -30,14 +30,27 @@ function parsePosts() {
     return parsePost(module.default, path);
   });
 
-  const publishedPosts = dev
-    ? allPosts.map((p) => {
-        if (p.meta.publishedOn) return p;
-        return { ...p, meta: { ...p.meta, publishedOn: new Date() } };
-      })
-    : allPosts.filter((post) => !!post.meta.publishedOn);
+  // Unpublished posts are dated tomorrow in dev, so they can be previewed (and stand out); elsewhere they're dropped
+  const tomorrow = startOfTomorrowUtc();
+
+  const publishedPosts = allPosts.flatMap((post): Post[] => {
+    const publishedOn = post.meta.publishedOn ?? (dev ? tomorrow : undefined);
+
+    return publishedOn ? [{ ...post, meta: { ...post.meta, publishedOn } }] : [];
+  });
 
   return publishedPosts.sort((a, b) => b.meta.publishedOn.getTime() - a.meta.publishedOn.getTime());
+}
+
+/**
+ * Midnight UTC tomorrow, matching how `YYYY-MM-DD` frontmatter dates are parsed
+ *
+ * @returns The start of tomorrow, in UTC
+ */
+function startOfTomorrowUtc() {
+  const now = new Date();
+
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
 }
 
 /**
@@ -185,5 +198,13 @@ const postSchema = v.object({
   content: stringSchema,
 });
 
-export type Post = v.InferOutput<typeof postSchema>;
-export type PostMeta = v.InferOutput<typeof postMetaSchema>;
+/** A post as written: drafts may have no `publishedOn` yet */
+type RawPost = v.InferOutput<typeof postSchema>;
+
+/** Every post `listPosts` returns has a date: drafts are dropped, or dated tomorrow in dev */
+type Dated<T extends { meta: { publishedOn?: Date } }> = Omit<T, "meta"> & {
+  meta: Omit<T["meta"], "publishedOn"> & { publishedOn: Date };
+};
+
+export type Post = Dated<RawPost>;
+export type PostMeta = Dated<v.InferOutput<typeof postMetaSchema>>;
