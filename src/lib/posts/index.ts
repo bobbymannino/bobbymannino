@@ -23,12 +23,12 @@ export function listPosts(): Post[] {
  * @returns An array of posts, newest first
  */
 function parsePosts() {
-  const rawPosts = Object.entries(import.meta.glob("./*.md", { eager: true, query: "?raw" }));
+  const rawPosts = Object.entries(
+    import.meta.glob<string>("./*.md", { eager: true, query: "?raw", import: "default" }),
+  );
 
   // A bad post throws (naming its file) rather than silently emptying the blog
-  const allPosts = rawPosts.map(([path, module]) => {
-    return parsePost(module.default, path);
-  });
+  const allPosts = rawPosts.map(([path, content]) => parsePost(content, path));
 
   // Unpublished posts are dated tomorrow in dev, so they can be previewed (and stand out); elsewhere they're dropped
   const tomorrow = startOfTomorrowUtc();
