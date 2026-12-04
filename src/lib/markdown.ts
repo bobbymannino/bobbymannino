@@ -124,6 +124,18 @@ const md = new Marked({ gfm: true }).use({
   },
 });
 
+/** Element ids the blog post page uses outside the post body (layout, search, related posts, comments) */
+const PAGE_IDS = [
+  "main-content",
+  "search-modal",
+  "query",
+  "search-modal-results",
+  "related-posts",
+  "comments",
+  "giscus-comments",
+  "svelte-announcer",
+];
+
 /**
  * Renders a post's markdown to HTML, collecting its headings on the way
  *
@@ -134,8 +146,9 @@ const md = new Marked({ gfm: true }).use({
 export function renderMarkdown(markdown: string, title?: string): { html: string; headings: Heading[] } {
   const tokens = md.lexer(markdown);
 
-  // Repeated headings (e.g. two "Example"s) get "-1", "-2"... so every id, and ToC link, is unique
-  const seen = new Map<string, number>();
+  // Repeated headings (e.g. two "Example"s) get "-1", "-2"... so every id, and ToC link, is unique.
+  // Ids the post page itself uses count as taken, so a "## Comments" heading can't hijack #comments
+  const seen = new Map<string, number>(PAGE_IDS.map((id) => [id, 1]));
 
   // The page renders the title (from frontmatter) as the h1, so it leads the headings and claims its id first
   const titleHeading = title ? { text: title, level: 1, id: textToId(title) } : null;
