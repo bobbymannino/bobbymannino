@@ -31,6 +31,18 @@ export function hacker(node: HTMLElement, options?: Options) {
         delay: 1000,
       };
 
+  // Screen readers would otherwise read out the random characters, so give them the real text
+  const hadLabel = node.hasAttribute("aria-label");
+  if (!hadLabel) node.setAttribute("aria-label", text.trim());
+
+  const finish = () => {
+    clearTimeout(timeout);
+    clearInterval(shuffleInterval);
+    clearInterval(decrementInterval);
+    node.textContent = text;
+    if (!hadLabel) node.removeAttribute("aria-label");
+  };
+
   node.textContent = Array.from({ length: textLength }).map(randomChar).join("");
 
   let i = 0;
@@ -48,17 +60,10 @@ export function hacker(node: HTMLElement, options?: Options) {
     decrementInterval = setInterval(() => {
       i++;
 
-      if (i > textLength) {
-        clearInterval(shuffleInterval);
-        clearInterval(decrementInterval);
-        return;
-      }
+      if (i > textLength) finish();
     }, _options.speed);
   }, _options.delay);
 
-  return () => {
-    clearTimeout(timeout);
-    clearInterval(shuffleInterval);
-    clearInterval(decrementInterval);
-  };
+  // Stopping early (e.g. navigating away mid-scramble) still leaves the real text behind
+  return finish;
 }
