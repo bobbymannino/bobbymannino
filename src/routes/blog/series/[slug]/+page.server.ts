@@ -10,7 +10,7 @@ export const load = async ({ parent, params }) => {
 
   const seriesPosts = posts
     .filter((p) => p.meta.series === slug)
-    .sort((a, b) => b.meta.publishedOn.getTime() - a.meta.publishedOn.getTime());
+    .sort((a, b) => Temporal.PlainDate.compare(b.meta.publishedOn, a.meta.publishedOn));
 
   return { series: matchedSeries, seriesPosts };
 };

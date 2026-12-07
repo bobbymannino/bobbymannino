@@ -141,7 +141,7 @@
             </b>
           </p>
           <p class="group-hover:underline">
-            {post.meta.publishedOn.toLocaleDateString(getLocale())} • {m.min_read({ minutes: post.meta.readingTime })}
+            {post.meta.publishedOn.toLocaleString(getLocale())} • {m.min_read({ minutes: post.meta.readingTime })}
           </p>
           {#if post.match}
             {@const { before, match, after } = post.match.snippet}

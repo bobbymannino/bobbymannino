@@ -21,10 +21,10 @@
         case "-readingTime":
           return b.meta.readingTime - a.meta.readingTime;
         case "date":
-          return a.meta.publishedOn.getTime() - b.meta.publishedOn.getTime();
+          return Temporal.PlainDate.compare(a.meta.publishedOn, b.meta.publishedOn);
         case "-date":
         default:
-          return b.meta.publishedOn.getTime() - a.meta.publishedOn.getTime();
+          return Temporal.PlainDate.compare(b.meta.publishedOn, a.meta.publishedOn);
       }
     }),
   );

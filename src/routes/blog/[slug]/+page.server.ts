@@ -51,7 +51,7 @@ function seriesNav(posts: PostMeta[], meta: PostMeta["meta"]) {
 
   const parts = posts
     .filter((p) => p.meta.series === series.slug)
-    .sort((a, b) => a.meta.publishedOn.getTime() - b.meta.publishedOn.getTime());
+    .sort((a, b) => Temporal.PlainDate.compare(a.meta.publishedOn, b.meta.publishedOn));
   const index = parts.findIndex((p) => p.meta.slug === meta.slug);
 
   return {

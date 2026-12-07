@@ -4,7 +4,9 @@
   "categories": {
     "correctness": "error"
   },
-  "rules": {},
+  "rules": {
+    "systomic/animated-text-swap": "off"
+  },
   "env": {
     "builtin": true
   }

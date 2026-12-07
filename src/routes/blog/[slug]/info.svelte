@@ -25,7 +25,7 @@
 
   const updatedOn = $derived.by(() => {
     const modified = lastModified(post.meta);
-    return modified > post.meta.publishedOn ? modified : null;
+    return Temporal.PlainDate.compare(modified, post.meta.publishedOn) > 0 ? modified : null;
   });
 
   const canShare = $derived(typeof navigator !== "undefined" && "share" in navigator);
@@ -89,24 +89,26 @@
     <div class="flex items-center gap-2 text-zinc-500">
       <span style:--vtn="post-{post.meta.slug}-meta">
         <time
-          title="{post.meta.publishedOn.toUTCString()} ({formatDateRelative(post.meta.publishedOn)})"
+          title="{post.meta.publishedOn.toLocaleString(getLocale(), { dateStyle: 'full' })} ({formatDateRelative(
+            post.meta.publishedOn,
+          )})"
           aria-label={m.published_on()}
           class="inline-flex items-center gap-1"
-          datetime={post.meta.publishedOn.toISOString().slice(0, 10)}
+          datetime={post.meta.publishedOn.toString()}
         >
           <CalendarIcon class="size-5" />
-          {post.meta.publishedOn.toLocaleDateString(getLocale(), { dateStyle: "medium" })}
+          {post.meta.publishedOn.toLocaleString(getLocale(), { dateStyle: "medium" })}
           •
         </time>
         {#if updatedOn}
           <time
-            title="{updatedOn.toUTCString()} ({formatDateRelative(updatedOn)})"
+            title="{updatedOn.toLocaleString(getLocale(), { dateStyle: 'full' })} ({formatDateRelative(updatedOn)})"
             aria-label={m.updated_on()}
             class="inline-flex items-center gap-1"
-            datetime={updatedOn.toISOString().slice(0, 10)}
+            datetime={updatedOn.toString()}
           >
             <PencilIcon class="size-5" />
-            {m.updated_date({ date: updatedOn.toLocaleDateString(getLocale(), { dateStyle: "medium" }) })}
+            {m.updated_date({ date: updatedOn.toLocaleString(getLocale(), { dateStyle: "medium" }) })}
             •
           </time>
         {/if}

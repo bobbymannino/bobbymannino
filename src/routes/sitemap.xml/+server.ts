@@ -9,7 +9,7 @@ export const GET = () => {
 
   // `englishOnly` pages (posts) aren't translated: their localized copies point their canonical at
   // the English URL, so only that one is listed, with no alternates
-  const pages: { path: string; priority: string; lastmod?: Date; englishOnly?: boolean }[] = [
+  const pages: { path: string; priority: string; lastmod?: Temporal.PlainDate; englishOnly?: boolean }[] = [
     { path: "/", priority: "1.0" },
     { path: "/blog", priority: "0.8" },
     { path: "/blog/series", priority: "0.7" },
@@ -53,7 +53,7 @@ export const GET = () => {
 				<loc>${href(path, locale)}</loc>${
           lastmod
             ? `
-				<lastmod>${lastmod.toISOString().slice(0, 10)}</lastmod>`
+				<lastmod>${lastmod.toString()}</lastmod>`
             : ""
         }
 				<priority>${priority}</priority>${englishOnly ? "" : alternates(path)}

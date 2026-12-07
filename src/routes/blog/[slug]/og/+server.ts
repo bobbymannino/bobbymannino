@@ -16,8 +16,8 @@ export const GET = async ({ params, url }) => {
   const bg = dark ? "black" : "#f4f4f5";
   const metaColor = dark ? "white" : "black";
 
-  const publishedOn = post.meta.publishedOn || new Date();
-  const meta = `${publishedOn.toLocaleDateString()} • ${post.meta.readingTime} min read • By Bobby Mannino`;
+  const publishedOn = post.meta.publishedOn ?? Temporal.Now.plainDateISO();
+  const meta = `${publishedOn.toLocaleString()} • ${post.meta.readingTime} min read • By Bobby Mannino`;
   // Likes are a nice-to-have: a Dragonfly outage must not break share previews
   const likes = await Promise.race([
     getPostLikeStatus(params.slug, null).then(

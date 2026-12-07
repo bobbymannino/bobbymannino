@@ -14,7 +14,7 @@ describe("parseFrontmatter", () => {
     expect(data.title).toBe("Hello: World");
     expect(data.tagline).toBe("single quoted");
     expect(data.series).toBe("which-editor");
-    expect(data.publishedOn).toEqual(new Date("2026-09-27"));
+    expect(data.publishedOn).toEqual(Temporal.PlainDate.from("2026-09-27"));
   });
 
   test("reads lists, dropping empty items", () => {
@@ -45,7 +45,7 @@ describe("parseFrontmatter", () => {
   test("handles Windows line endings", () => {
     const { data, content } = parseFrontmatter(`---\r\ntitle: "T"\r\npublishedOn: 2025-01-02\r\n---\r\nBody`);
 
-    expect(data).toEqual({ title: "T", publishedOn: new Date("2025-01-02") });
+    expect(data).toEqual({ title: "T", publishedOn: Temporal.PlainDate.from("2025-01-02") });
     expect(content).toBe("Body");
   });
 
@@ -67,6 +67,6 @@ describe("every post", () => {
 
     expect(typeof data.title).toBe("string");
     expect(typeof data.tagline).toBe("string");
-    if ("publishedOn" in data) expect(data.publishedOn).toBeInstanceOf(Date);
+    if ("publishedOn" in data) expect(data.publishedOn).toBeInstanceOf(Temporal.PlainDate);
   });
 });

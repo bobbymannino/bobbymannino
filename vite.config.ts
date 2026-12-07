@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
       sourcemap: true,
     },
     define: {
-      __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+      __BUILD_DATE__: JSON.stringify(Temporal.Now.instant().toString()),
     },
   };
 });

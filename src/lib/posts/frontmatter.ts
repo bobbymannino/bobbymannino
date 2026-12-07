@@ -9,10 +9,10 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
  * @param raw The trimmed text to the right of the `key:`
  * @returns The parsed value
  */
-export function parseScalar(raw: string): string | Date {
+export function parseScalar(raw: string): string | Temporal.PlainDate {
   if (raw.startsWith('"') && raw.endsWith('"')) return raw.slice(1, -1);
   if (raw.startsWith("'") && raw.endsWith("'")) return raw.slice(1, -1);
-  if (DATE.test(raw)) return new Date(raw);
+  if (DATE.test(raw)) return Temporal.PlainDate.from(raw);
   return raw;
 }
 

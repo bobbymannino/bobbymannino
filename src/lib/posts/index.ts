@@ -31,8 +31,8 @@ function parsePosts() {
   // A bad post throws (naming its file) rather than silently emptying the blog
   const allPosts = rawPosts.map(([path, content]) => parsePost(content, path));
 
-  // Unpublished posts are dated tomorrow in dev, so they can be previewed (and stand out); elsewhere they're dropped
-  const tomorrow = startOfTomorrowUtc();
+  // Unpublished posts are dated tomorrow (UTC) in dev, so they can be previewed (and stand out); elsewhere they're dropped
+  const tomorrow = Temporal.Now.plainDateISO("UTC").add({ days: 1 });
 
   const publishedPosts = allPosts.flatMap((post): Post[] => {
     const publishedOn = post.meta.publishedOn ?? (dev ? tomorrow : undefined);
@@ -40,18 +40,7 @@ function parsePosts() {
     return publishedOn ? [{ ...post, meta: { ...post.meta, publishedOn } }] : [];
   });
 
-  return publishedPosts.sort((a, b) => b.meta.publishedOn.getTime() - a.meta.publishedOn.getTime());
-}
-
-/**
- * Midnight UTC tomorrow, matching how `YYYY-MM-DD` frontmatter dates are parsed
- *
- * @returns The start of tomorrow, in UTC
- */
-function startOfTomorrowUtc() {
-  const now = new Date();
-
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+  return publishedPosts.sort((a, b) => Temporal.PlainDate.compare(b.meta.publishedOn, a.meta.publishedOn));
 }
 
 /**
@@ -60,8 +49,10 @@ function startOfTomorrowUtc() {
  * @param meta The post's metadata
  * @returns The date the post last changed
  */
-export function lastModified(meta: PostMeta["meta"]): Date {
-  return meta.updatedOn && meta.updatedOn > meta.publishedOn ? meta.updatedOn : meta.publishedOn;
+export function lastModified(meta: PostMeta["meta"]): Temporal.PlainDate {
+  return meta.updatedOn && Temporal.PlainDate.compare(meta.updatedOn, meta.publishedOn) > 0
+    ? meta.updatedOn
+    : meta.publishedOn;
 }
 
 /**
@@ -127,9 +118,9 @@ const stringSchema = v.pipe(v.string(), v.trim(), v.minLength(1));
 const postMetaSchema = v.object({
   meta: v.object({
     title: stringSchema,
-    publishedOn: v.optional(v.date()),
+    publishedOn: v.optional(v.instance(Temporal.PlainDate)),
     /** When the post last changed meaningfully, if after it was published */
-    updatedOn: v.optional(v.date()),
+    updatedOn: v.optional(v.instance(Temporal.PlainDate)),
     tagline: stringSchema,
     slug: stringSchema,
     series: v.optional(stringSchema),
@@ -149,8 +140,8 @@ const postSchema = v.object({
 type RawPost = v.InferOutput<typeof postSchema>;
 
 /** Every post `listPosts` returns has a date: drafts are dropped, or dated tomorrow in dev */
-type Dated<T extends { meta: { publishedOn?: Date } }> = Omit<T, "meta"> & {
-  meta: Omit<T["meta"], "publishedOn"> & { publishedOn: Date };
+type Dated<T extends { meta: { publishedOn?: Temporal.PlainDate } }> = Omit<T, "meta"> & {
+  meta: Omit<T["meta"], "publishedOn"> & { publishedOn: Temporal.PlainDate };
 };
 
 export type Post = Dated<RawPost>;

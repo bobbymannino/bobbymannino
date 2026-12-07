@@ -36,7 +36,7 @@
     </h2>
     <p style:--vtn="post-{meta.slug}-meta">
       <small class="inline-flex items-center gap-1">
-        {meta.publishedOn?.toLocaleDateString(getLocale())} • {m.min_read({ minutes: meta.readingTime })} •
+        {meta.publishedOn?.toLocaleString(getLocale())} • {m.min_read({ minutes: meta.readingTime })} •
         <HeartIcon class="size-4" />
         {likeCount ?? "…"}
       </small>
