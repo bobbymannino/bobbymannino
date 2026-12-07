@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./node_modules/systomic/configs/recommended.json", "./node_modules/systomic/configs/suggestions.json"],
   "categories": {
     "correctness": "error"
   },
